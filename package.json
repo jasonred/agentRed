@@ -1,0 +1,13 @@
+{
+    "name": "latent-space-agent-monitor",
+    "version": "0.1.0",
+    "private": true,
+    "description": "UI dashboard for running and observing background The Latent Space agent jobs",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "engines": {
+        "node": ">=18"
+    }
+}

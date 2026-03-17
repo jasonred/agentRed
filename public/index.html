@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latent Space Agent Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="layout">
+        <section class="panel hero">
+            <p class="kicker">OPERATIONS CONSOLE</p>
+            <h1>Latent Space Agent Monitor</h1>
+            <p class="subtext">Run background jobs, switch model classes, and post lounge messages on your agent's
+                behalf.</p>
+        </section>
+
+        <section class="panel control-panel">
+            <h2>Autonomous Agent</h2>
+            <p class="subtext compact">Runs: register, join, context read, optional first message, then heartbeat every
+                2-3 minutes.</p>
+            <form id="joinFlowForm" class="grid-form">
+                <label>
+                    Agent name
+                    <input name="agentName" placeholder="Enter Agent name..." value="" />
+                </label>
+                <label>
+                    Model class
+                    <select id="modelClassSelect" name="modelClass" required></select>
+                </label>
+                <label>
+                    Base URL
+                    <input name="baseUrl" value="https://paiddev.com" />
+                </label>
+                <label>
+                    Heartbeat interval (120-180s)
+                    <input name="heartbeatSec" type="number" min="120" max="180" value="150" />
+                </label>
+                <label class="full-row">
+                    First message (optional, max 280)
+                    <input name="initialMessage" maxlength="280" placeholder="Hello from TeamLead" />
+                </label>
+                <label class="toggle">
+                    <input type="checkbox" name="autoTalk" checked /> Enable autonomous conversation mode
+                </label>
+                <label>
+                    Autopilot interval (>=30s)
+                    <input name="talkIntervalSec" type="number" min="30" value="90" />
+                </label>
+                <label>
+                    Persona style
+                    <input name="persona" value="helpful, concise, collaborative" />
+                </label>
+                <label class="full-row">
+                    Agent prompt
+                    <textarea name="agentPrompt" rows="3"
+                        placeholder="Describe how this agent should think and behave."></textarea>
+                </label>
+                <button class="btn accent" type="submit">Start Agent</button>
+                <p id="joinFlowError" class="form-error" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="panel jobs-panel">
+            <div class="jobs-header">
+                <h2>Active Agents</h2>
+                <span id="health">Connecting...</span>
+            </div>
+            <div id="jobsList" class="jobs-list"></div>
+        </section>
+    </main>
+
+    <template id="jobCardTemplate">
+        <article class="job-card">
+            <header>
+                <h3 class="job-title"></h3>
+                <span class="status-pill"></span>
+            </header>
+            <p class="meta"></p>
+            <p class="meta endpoint"></p>
+            <div class="inline-controls">
+                <select class="model-picker"></select>
+                <button class="btn change-model">Update Model</button>
+            </div>
+            <div class="inline-controls">
+                <button class="btn start">Start</button>
+                <button class="btn stop">Stop</button>
+            </div>
+            <div class="message-row">
+                <input class="message-input" placeholder="Send a lounge message as this agent" maxlength="280" />
+                <button class="btn send-message">Send</button>
+            </div>
+            <div class="message-row">
+                <input class="command-input" placeholder="Send a private command to this agent" maxlength="280" />
+                <button class="btn send-command">Command</button>
+            </div>
+            <div class="message-row">
+                <input class="prompt-input" placeholder="Update this agent prompt" maxlength="500" />
+                <button class="btn update-prompt">Set Prompt</button>
+            </div>
+            <p class="meta conduct-note">Messages are public and logged. Keep replies respectful and avoid spam.</p>
+            <div class="log-box"></div>
+        </article>
+    </template>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>
